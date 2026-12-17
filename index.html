@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Untuk Ochi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background music file (place 3.mp3 in the same GitHub folder as this HTML file) -->
+  <audio id="bgMusic" src="3.mp3" loop preload="auto"></audio>
+
+  <!-- Soft ambient floating petals canvas for light pink/white screens -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Music toggle button -->
+  <button type="button" class="music-btn" id="musicBtn" aria-label="Putar atau jeda musik">
+    <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="iconSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 1. SCREEN: BRANKAS PIN 1011 -->
+  <section class="screen active" id="screenVault">
+    <div class="vault-card" id="vaultCard">
+      <div class="vault-dial" id="vaultDial">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="9" rx="2.5"></rect>
+          <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+        </svg>
+      </div>
+      <h1 class="vault-title">Brankas Kecil</h1>
+      <p class="vault-sub">Masukkan 4 angka untuk membukanya</p>
+
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-status" id="pinStatus"></div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="key" data-val="1">1</button>
+        <button type="button" class="key" data-val="2">2</button>
+        <button type="button" class="key" data-val="3">3</button>
+        <button type="button" class="key" data-val="4">4</button>
+        <button type="button" class="key" data-val="5">5</button>
+        <button type="button" class="key" data-val="6">6</button>
+        <button type="button" class="key" data-val="7">7</button>
+        <button type="button" class="key" data-val="8">8</button>
+        <button type="button" class="key" data-val="9">9</button>
+        <button type="button" class="key fn" data-action="clear">Hapus</button>
+        <button type="button" class="key" data-val="0">0</button>
+        <button type="button" class="key fn" data-action="back" aria-label="Hapus satu angka">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SCREEN: DUA PILIHAN -->
+  <section class="screen" id="screenMenu">
+    <div class="menu-wrap">
+      <div class="eyebrow">Terbuka</div>
+      <h2 class="menu-title">Ada Dua Hal Untukmu</h2>
+      <p class="menu-sub">Mulai dari pilihan pertama terlebih dahulu, baru pilihan kedua akan terbuka.</p>
+
+      <div class="choice-grid">
+        <button type="button" class="choice-card" id="choiceOneBtn">
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </div>
+          <div class="choice-body">
+            <div class="choice-label">Pilihan Pertama</div>
+            <div class="choice-name">Pesan Perkenalan</div>
+            <div class="choice-desc">Sebuah surat singkat yang perlu kamu baca lebih dulu.</div>
+          </div>
+          <div class="choice-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        </button>
+
+        <button type="button" class="choice-card locked" id="choiceTwoBtn">
+          <div class="choice-icon" id="choiceTwoIcon">
+            <svg id="lockClosedSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="9" rx="2.5"></rect>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            <svg id="lockOpenSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <path d="M12 22V12"></path>
+              <path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7Z"></path>
+              <path d="M12 12c0-4-3-7-7-7 0 4 3 7 7 7Z"></path>
+              <path d="M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
+            </svg>
+          </div>
+          <div class="choice-body">
+            <div class="choice-label">Pilihan Kedua</div>
+            <div class="choice-name">Bunga Untuk Ochi</div>
+            <div class="choice-desc" id="choiceTwoDesc">Buka pilihan pertama terlebih dahulu untuk melihatnya.</div>
+          </div>
+          <div class="choice-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SCREEN: SURAT PERKENALAN -->
+  <section class="screen" id="screenLetter">
+    <div class="letter-card">
+      <div class="letter-seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+        </svg>
+      </div>
+      <h2 class="letter-header">Surat Pertama</h2>
+      <div class="letter-divider"></div>
+      <p class="letter-text" id="letterText"></p>
+
+      <div class="letter-actions" id="letterActions">
+        <button type="button" class="pill-btn primary" id="goChoiceTwoBtn">
+          <span>Buka Pilihan Kedua</span>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="pill-btn secondary" id="backToMenuFromLetter">Kembali ke Pilihan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SCREEN: BUKET BUNGA 3D OCHI -->
+  <section class="screen flower-screen" id="screenFlower">
+    <canvas id="flowerCanvas" aria-label="Buket bunga 3D dari huruf kecil ochi dengan 3 kupu-kupu"></canvas>
+
+    <div class="flower-note-tl">emang aku dm kamu tau akua siapa?</div>
+
+    <div class="flower-hint" id="flowerHint">Geser putar &bull; Cubit zoom &bull; Ketuk 2x reset</div>
+
+    <nav class="flower-controls" aria-label="Kontrol buket 3D">
+      <button type="button" class="f-btn active" id="btnRotate">Putar</button>
+      <button type="button" class="f-btn" id="btnZoom">Zoom</button>
+      <button type="button" class="f-btn" id="btnReplay">Ulang Intro</button>
+      <button type="button" class="f-btn" id="btnQuality">Mode: Padat</button>
+      <button type="button" class="f-btn finish-btn" id="btnFinish">Selesai</button>
+    </nav>
+  </section>
+
+  <!-- ENDING OVERLAY: SELESAI -->
+  <div class="finish-overlay" id="finishOverlay">
+    <div class="finish-card">
+      <div class="letter-seal" style="margin-bottom:16px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"></path>
+          <path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7Z"></path>
+          <path d="M12 12c0-4-3-7-7-7 0 4 3 7 7 7Z"></path>
+          <path d="M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
+        </svg>
+      </div>
+      <div class="finish-word">Selesai</div>
+      <p class="finish-sub">Terima kasih sudah membuka brankas kecil ini dan membaca sampai akhir.</p>
+      <div class="finish-actions">
+        <button type="button" class="pill-btn primary" id="returnFlowerBtn">Lihat Bunga Lagi</button>
+        <button type="button" class="pill-btn secondary" id="restartAllBtn">Kembali ke Awal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
